@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>谷へ帰る石塔 ― 相木一族ものがたり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe4; --ink:#2b2620; --sub:#6b6258; --gold:#b48a3c;
+  --cover:#3b3430; --band:#211b17; --cream:#f2e6c4;
+  --mincho:"Shippori Mincho",serif; --gothic:"Zen Kaku Gothic New",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mincho);-webkit-text-size-adjust:100%}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(244,239,228,.94);backdrop-filter:blur(6px);border-bottom:1px solid #e2d9c8;font-family:var(--gothic);font-size:14px}
+.topbar a{text-decoration:none;color:#5a4a36;padding:4px 8px;border-radius:6px}
+.topbar a:active{background:#e8dfcd}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 160px}
+
+/* 表紙 */
+.cover{position:relative;width:min(86vw,360px);aspect-ratio:148/210;margin:8px auto 26px;background:var(--cover);border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 14px 30px rgba(30,24,16,.28),0 2px 6px rgba(30,24,16,.2)}
+.cover img{width:100%;height:100%;display:block;object-fit:cover}
+.cover .art{position:absolute;left:0;top:0;bottom:0;width:90%}
+.cover .art svg{width:100%;height:100%;display:block}
+.cover .band{position:absolute;right:0;top:0;bottom:0;width:10%;background:linear-gradient(90deg,#2c3658 0%,#1d2440 55%,#0f1426 100%)}
+.cover .band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(0,0,0,.55);box-shadow:1px 0 0 rgba(255,255,255,.08)}
+.cover .ttl{position:absolute;right:16%;top:7%;writing-mode:vertical-rl;font-family:var(--mincho);font-weight:800;font-size:clamp(26px,8.4vw,34px);letter-spacing:.32em;color:var(--cream);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.cover .line{position:absolute;right:calc(16% + clamp(40px,12vw,50px));top:9%;height:46%;width:1px;background:rgba(242,230,196,.5)}
+.cover .subt{position:absolute;right:calc(16% + clamp(48px,14vw,58px));top:9%;writing-mode:vertical-rl;font-family:var(--mincho);font-weight:400;font-size:clamp(12px,3.6vw,15px);letter-spacing:.2em;color:rgba(242,230,196,.78)}
+.cover .author{position:absolute;left:8%;bottom:5.5%;font-family:var(--mincho);font-weight:600;font-size:clamp(11px,3.3vw,14px);letter-spacing:.3em;color:var(--cream);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* 紹介 */
+.intro{text-align:center}
+.intro h1{font-weight:800;font-size:30px;letter-spacing:.12em;margin:4px 0 6px}
+.intro .meta{font-size:15px;color:var(--sub);margin-bottom:18px}
+.intro .desc{text-align:left;font-size:16px;line-height:2;margin:0 auto 22px;max-width:30em}
+.btn-open{display:inline-block;font-family:var(--gothic);font-weight:700;font-size:16px;color:#fff;background:#5a4636;border:none;border-radius:999px;padding:13px 30px;letter-spacing:.1em;cursor:pointer;box-shadow:0 4px 10px rgba(70,50,30,.25)}
+.btn-open:active{transform:translateY(1px)}
+
+/* 目次 */
+.toc{margin:44px 0 10px;border-top:1px solid #d9cfbc;padding-top:20px}
+.toc h2{font-size:18px;letter-spacing:.2em;margin:0 0 10px;text-align:center}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dashed #d9cfbc}
+.toc button{width:100%;text-align:left;background:none;border:none;font-family:var(--mincho);font-size:16px;color:var(--ink);padding:13px 6px;display:flex;gap:14px;cursor:pointer}
+.toc button .no{color:var(--gold);min-width:4em;font-weight:600}
+.toc button.on{background:#ebe3d2}
+
+/* 本文 */
+.story{padding-top:34px;scroll-margin-top:60px}
+.story h2{font-size:21px;letter-spacing:.12em;margin:0 0 18px;font-weight:800}
+.story h2 small{display:block;font-size:14px;color:var(--gold);letter-spacing:.2em;margin-bottom:4px;font-weight:600}
+.story p{font-size:17px;line-height:2.05;margin:0 0 .9em;padding:2px 6px;border-radius:6px;transition:background-color .8s ease}
+.story p.now{background:rgba(255,246,214,.95);box-shadow:0 0 0 4px rgba(255,246,214,.95)}
+.note{margin-top:40px;font-size:13px;line-height:1.9;color:var(--sub);border-top:1px solid #d9cfbc;padding-top:14px}
+
+/* プレイヤー */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(52,42,36,.97);color:#f2ecdc;font-family:var(--gothic);padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+.player .row{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.player .now-title{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mincho)}
+.player button{font-family:var(--gothic);background:none;color:#f2ecdc;border:1px solid rgba(242,236,220,.35);border-radius:999px;min-width:40px;height:36px;font-size:14px;cursor:pointer;padding:0 10px}
+.player button.play{background:#f2e6c4;color:#3b3028;border:none;font-size:16px;min-width:46px;height:40px}
+.player button.on{background:rgba(242,230,196,.22);border-color:#f2e6c4}
+.player .seek{max-width:640px;margin:6px auto 0;display:flex;align-items:center;gap:8px;font-size:11px}
+.player input[type=range]{flex:1;accent-color:#e2c37a}
+.msg{max-width:640px;margin:4px auto 0;font-size:12px;color:#f1d79a;min-height:0}
+@media (min-width:760px){.story p{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="https://yoshi0213saku-spec.github.io/roudoku_riaru_hondana/">‹ 本棚にもどす</a></div>
+
+<div class="wrap">
+  <div class="cover"><img src="images/ishi_cover.png" alt="谷へ帰る石塔 ― 相木一族ものがたり　作 中島義健"></div>
+
+  <section class="intro">
+    <h1>谷へ帰る石塔</h1>
+    <div class="meta">相木一族ものがたり　「はじめに」と全五話</div>
+    <p class="desc">常源寺を開いた相木市兵衛の子や孫の代。天正十八年、白岩の戦いに敗れた相木一族と家来たちは、峠をこえて上州へ落ちのびました。侍の名を捨てて生き、異郷の丹生に眠った人びとの石塔が、三百年ののち、信州小海へ帰ってくるまでの五つの物語です。</p>
+    <button class="btn-open" id="btnOpen">本をひらいて　読む・聞く</button>
+  </section>
+
+  <nav class="toc" id="toc">
+    <h2>目　次</h2>
+    <ol id="tocList"></ol>
+  </nav>
+
+  <main id="body"></main>
+
+  <p class="note">この朗読帖は、『名刹 常源寺 再建記念発刊』（昭和六十三年）などの資料をもとに、登場する人びとの思いや会話をくわえて創作したものです。弥兵衛・小太郎・おその・おはな・源蔵などは物語のための人物です。</p>
+</div>
+
+<div class="player" id="player">
+  <div class="row">
+    <button id="bPrev" aria-label="前の話">⏮</button>
+    <button id="bPlay" class="play" aria-label="再生">▶</button>
+    <button id="bNext" aria-label="次の話">⏭</button>
+    <div class="now-title" id="nowTitle">はじめに</div>
+    <button id="bCont" class="on">連続</button>
+    <button id="bTimer">☾ タイマー</button>
+  </div>
+  <div class="seek"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="tDur">0:00</span></div>
+  <div class="msg" id="msg"></div>
+</div>
+
+<audio id="au" preload="metadata"></audio>
+
+<script>
+const STORIES = [{"id": "hajimeni", "label": "はじめに", "title": "", "src": "audio/00_hajimeni.mp3", "paras": ["小海町の本村。黒沢墓地の上の小さな段丘に、苔むした古い石塔が並んでいます。その数は、二十四。これらの石塔は、はじめからここにあったのではありません。明治のころ、遠い上州、いまの群馬県下仁田の丹生という村から運ばれてきたものです。", "石塔の下に眠るのは、相木一族とその家来たちです。常源寺を開いた相木市兵衛の、子や孫の代の人びとです。", "市兵衛が亡くなったあと、長男の民部丞長繁は北相木の城主として谷を守りました。けれども武田家がほろびると、世の中は大きく揺れ動きます。天正十年、長繁は徳川方に敗れ、小田原の北条家のもとへ逃れました。", "それから八年後の天正十八年。豊臣秀吉の大軍が小田原を囲んだとき、相木の能登守がふたたび信州へもどり、北相木で兵を挙げました。この能登守は、長繁の子の興繁ではないかと考えられています。しかし白岩、木次原の戦いに敗れ、一族と家来たちは、峠をこえて上州へ落ちのびていきました。", "上州で、かれらは散りぢりに暮らしました。侍であったしるしを焼き、名を隠して土を耕した者もいたといいます。そして、故郷へ帰れないまま亡くなった仲間を、丹生の山あいに葬りました。", "その石塔が、三百年ほどのときをへて、信州へ帰ってきたのです。", "この朗読帖では、谷を去った一族と、帰ってきた石塔の物語を、五つの話でたどります。", "第一話「北相木の旗」。天正十八年、小田原からもどった興繁が、谷の人びとに呼びかける話です。", "第二話「白岩の戦い」。相木一族の、最後の戦いの話です。", "第三話「峠をこえて」。家族を連れて、上州へ落ちのびていく話です。", "第四話「名を焼く夜」。侍の名を捨てて生き、異郷に仲間を葬った人びとの話です。", "第五話「石塔の帰る日」。明治、二十四の石塔が小海へ帰ってきた日の話です。", "なお、この物語は、常源寺の再建記念誌などの資料をもとに、人びとの思いや会話をくわえて創作したものです。", "それでは、谷へ帰る石塔の物語を、いっしょにたどってまいりましょう。"]}, {"id": "ep1", "label": "第一話", "title": "北相木の旗", "src": "audio/01_hata.mp3", "paras": ["天正十八年の春。北相木の谷には、まだ雪が残っていました。", "畑の石を拾っていた弥兵衛は、峠道を下りてくる馬の音に、顔を上げました。先頭の若い侍を見て、弥兵衛は手にしていた石を落としました。", "「興繁さま……」", "八年前、父の長繁さまとともに谷を出ていった若君でした。その顔は日に焼けていましたが、目だけは昔と同じように光っていました。", "その夜、北相木の古い館に、かつての家来たちが集まりました。囲炉裏の火が、男たちの顔を赤く照らしています。", "興繁は、静かに話しはじめました。", "「いま、関白秀吉の大軍が小田原を囲んでいる。北条さまは、信州へもどれと仰せになった。この谷で兵を挙げ、敵の背を突けと」", "男たちは、黙って顔を見合わせました。武田さまがほろび、長繁さまが去ってから、みな刀を置いて畑を耕してきたのです。", "弥兵衛の息子で十五歳の小太郎が、身を乗り出しました。", "「おれは行く。じいさまは、市兵衛さまの八十騎だったんだ」", "「黙っておれ」", "弥兵衛は、息子の肩をつかみました。", "興繁は小太郎を見てほほえみ、それから、男たちひとりひとりの顔を見回しました。", "「無理にとは言わぬ。勝てる戦かどうかも、わからぬ。ただ、わしは相木の名を、このまま消したくはないのだ」", "囲炉裏の薪が、ぱちりとはぜました。", "しばらくして、弥兵衛が口を開きました。", "「わしの父は、市兵衛さまに命を救われました。その恩を、まだ返しておりませぬ」", "弥兵衛は、壁にかけたままほこりをかぶっていた槍を、手に取りました。ひとり、またひとりと、男たちが立ち上がりました。", "明け方、館の前に相木の旗がひるがえりました。山から吹きおろす風が、旗を大きくはためかせます。", "小太郎は父のうしろに立って、その旗を見上げていました。それが谷で見る最後の相木の旗になるとは、まだだれも知りませんでした。"]}, {"id": "ep2", "label": "第二話", "title": "白岩の戦い", "src": "audio/02_shiraiwa.mp3", "paras": ["旗を挙げてから十日あまり。北相木の谷に集まった兵は、百人にも足りませんでした。", "その朝、物見の若者が、息を切らして駆けこんできました。", "「敵です。川下から、大軍が上ってきます」", "佐久を治める徳川方の軍勢でした。数は、こちらの何倍もあります。", "興繁は、白岩に陣をしきました。山が両側からせまり、道が細くなるところです。", "「ここなら、大軍も一度には攻めてこられぬ。木次原にも兵を置け」", "小太郎は、父の弥兵衛のとなりで、震える手で弓をにぎっていました。", "やがて、谷の向こうから、ほら貝の音がひびいてきました。土ぼこりの中から、槍の穂先が、林のように光って見えます。", "「放て」", "興繁の声とともに、矢がいっせいに飛びました。敵の先頭がくずれ、山あいに叫び声がこだまします。相木の兵たちは、岩かげから矢を射かけ、坂を駆け下りては槍をふるいました。", "けれども、敵は次から次へと押し寄せてきました。昼をすぎるころには、木次原の陣が破られ、白岩の陣も、横から攻められはじめました。", "「小太郎、うしろへ下がれ」", "弥兵衛が叫んだそのとき、一本の矢が飛んできました。弥兵衛は小太郎の前に体を投げ出し、矢は父の肩に深く刺さりました。", "「父さま」", "「かすり傷だ。泣くな」", "そこへ、興繁が馬を寄せてきました。鎧は泥と血にまみれていました。", "「もうよい。これ以上戦えば、みな死ぬ」", "「殿、まだ戦えます」", "声を上げた家来に、興繁は首をふりました。", "「相木の名を残すのは、旗ではない。生きている者だ。みな、生きのびよ。山へ入り、峠をこえよ」", "日が西にかたむくころ、相木の兵たちは、ばらばらに山へ逃れていきました。", "小太郎は、父の体を支えながら、尾根の上でふり返りました。谷のあちこちから、白い煙が上っていました。生まれ育った家も、あの煙の中にあるのかもしれません。", "小太郎は、唇をかんで、前を向きました。"]}, {"id": "ep3", "label": "第三話", "title": "峠をこえて", "src": "audio/03_touge.mp3", "paras": ["白岩の戦いから三日。相木の人びとは、夜の山道を歩きつづけていました。", "小太郎は、肩に傷を負った父の弥兵衛を支えていました。うしろからは、母のおそのが、七つになる妹のおはなの手を引いてついてきます。家を焼かれる前に、母は鍋ひとつと、わずかな米だけを持って逃げてきたのでした。", "峠に近づくにつれ、道には春の名残の雪が残り、足もとが冷たくぬかるみました。", "「父さま、少し休もう」", "「休めば、追手に追いつかれる。歩け」", "弥兵衛の顔は、青白くなっていました。それでも、一歩一歩、雪を踏みしめて登っていきます。", "明け方、一行はようやく峠の上に立ちました。東の空が白み、目の前には、見たこともない山なみが重なっていました。", "「あれが、上州だ」", "だれかが、つぶやきました。", "小太郎は、ふり返りました。西のほうに、相木の谷をかこむ山が、うっすらと見えます。おはなが、母の袖を引きました。", "「おっ母、いつ帰るの」", "母は答えずに、おはなを強く抱きしめました。", "峠を下ったところで、興繁が皆を集めました。", "「ここから先は、みな一緒にいてはならぬ。大勢でいれば、すぐに見つかる。下仁田、富岡、倉賀野、藤岡。それぞれ知る者をたよって、散らばるのだ。真田さまをたよる者もあろう」", "家来たちは、うなずきました。長年、同じ谷で暮らしてきた者どうしが、ここで別れるのです。", "「殿は、どうなさるのですか」", "小太郎がたずねると、興繁は少し笑いました。", "「わしは、わしの行くべきところへ行く。小太郎、父を大事にせよ」", "それが、小太郎が興繁を見た最後でした。興繁のその後の行方は、はっきりとは伝わっていません。", "弥兵衛の一家は、下仁田の近くの山あいの村へたどり着きました。荒れた畑と、こわれかけた小屋を借り、新しい暮らしが始まりました。", "夜、小屋の戸のすきまから、知らない土地の風が吹きこんできます。小太郎は、眠れないまま、谷を流れる川の音を思い出していました。"]}, {"id": "ep4", "label": "第四話", "title": "名を焼く夜", "src": "audio/04_nawoyaku.mp3", "paras": ["上州の山あいに移り住んで、一年がたちました。", "ある秋の夜、村の名主が小屋をたずねてきました。", "「弥兵衛さん。近ごろ、信州から落ちてきた侍をさがす役人が、このあたりを回っているそうだ。気をつけなされ」", "名主が帰ると、弥兵衛は黙って立ち上がり、小屋のすみの古い箱を開けました。中には、ていねいに包まれた手牒が入っていました。相木の家来として仕えた年月や、手柄が書きとめられた帳面です。", "「小太郎、火をおこせ」", "「父さま、それは……」", "「これがあれば、わしらは侍だとわかってしまう。おまえたちを守るには、これを焼くしかない」", "弥兵衛は、囲炉裏の火の中に、手牒を一枚ずつくべていきました。紙が赤く燃え上がり、墨の文字が黒く縮れて消えていきます。最後に、相木の名が書かれた紙が、炎の中に落ちました。", "弥兵衛は、その火を、いつまでも見つめていました。", "「今日から、わしらはただの百姓だ。だれに聞かれても、相木の名を口にしてはならん」", "小太郎は、うなずくことしかできませんでした。", "それから、弥兵衛は畑を耕し、炭を焼き、ひと言も昔のことを語りませんでした。けれども、白岩で受けた肩の傷は、冬が来るたびに痛みました。", "上州に来て五年目の冬、弥兵衛は、静かに息を引き取りました。", "近くに住む相木の仲間たちが、そっと集まってきました。下仁田や富岡から、峠をこえて来た者もいました。みな、名を変え、百姓として暮らしている人たちです。", "「丹生の山あいに、わしらの墓所がある。白岩で死んだ者も、こちらで亡くなった者も、そこに眠っておる」", "小太郎は、父をその墓所に葬りました。小さな石塔の向きは、信州の方角にそろえてありました。", "「父さま。いつか、谷へ連れて帰るからね」", "小太郎は、石塔に手を合わせて、そうつぶやきました。", "けれども、その願いがかなう日は、小太郎が生きているうちには来ませんでした。小太郎の子も、その子も、丹生の墓所に眠ることになります。石塔の数は、年ごとに少しずつふえていきました。"]}, {"id": "ep5", "label": "第五話", "title": "石塔の帰る日", "src": "audio/05_sekitou.mp3", "paras": ["明治のなかごろ。上州、丹生の山あいを、ひとりの男が登っていました。", "信州小海の本村で、大きな酒蔵を営む黒沢市左エ門です。", "「このあたりに、信州から落ちてきた侍たちの墓があると聞いてまいりました」", "畑仕事をしていた年寄りが、顔を上げました。名を源蔵といいました。", "「よう来なすった。こちらでございます」", "杉林の奥に、苔むした石塔が、身を寄せあうように並んでいました。どれも、西の方角を向いています。", "「わしの家は、代々この墓を守ってまいりました。小太郎という先祖が、父親をここに葬ったと聞いております。そして、いつか谷へ連れて帰ると約束したそうです。けれども、それから三百年、だれも帰ることはできませなんだ」", "市左エ門は、石塔の前にしゃがみこみ、文字をなでました。風雨にけずられ、もう読めないものもあります。", "相木八十騎の中にも、黒沢左近という名がありました。市左エ門は、その名に、遠い縁を感じていたのかもしれません。", "「源蔵さん。この石塔を、信州へお連れしてもよろしいか」", "源蔵は、しばらく黙っていました。それから、目をうるませて、深く頭を下げました。", "「ありがたいことです。先祖も、どんなにか喜びましょう」", "石塔は、ひとつずつ、わらでていねいに包まれました。その数は、二十四。馬の背にのせられ、峠をこえて信州へ運ばれていきます。三百年前、相木の人びとが泣きながら越えた峠を、今度は石塔が、帰り道としてこえていくのです。", "小海の本村では、村の人たちが待っていました。黒沢墓地の上に、小さな段丘がつくられ、二十四の石塔が、一基ずつ並べて安置されました。", "据えおわった日の夕方、市左エ門は、石塔の前に酒をそなえました。山から吹きおろす風が、杉の枝をゆらしていきます。", "「みなさま、おかえりなさいませ。ここは信州。相木の谷も、すぐそこでございます」", "いまも小海の本村には、上州丹生から移された相木一族の石塔が、静かに並んでいます。谷を去った人びとは、こうして、ふるさとの山のそばへ帰ってきたのです。"]}];
+const $ = s => document.querySelector(s);
+const au = $('#au'), body = $('#body'), tocList = $('#tocList');
+let cur = 0, contOn = true, holdUntil = 0, sliding = false;
+let paraEls = [], paraCum = [], timerEnd = 0, timerMin = 0, timerId = null;
+
+// 本文と目次をつくる
+STORIES.forEach((s, i) => {
+  const sec = document.createElement('section');
+  sec.className = 'story'; sec.id = 'st-' + i;
+  const h = document.createElement('h2');
+  h.innerHTML = s.title ? '<small>' + s.label + '</small>' + s.title : s.label;
+  sec.appendChild(h);
+  s.paras.forEach(t => { const p = document.createElement('p'); p.textContent = t; sec.appendChild(p); });
+  body.appendChild(sec);
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.innerHTML = '<span class="no">' + s.label + '</span><span>' + (s.title || '題名と五つの話の紹介') + '</span>';
+  b.onclick = () => { load(i, true); jumpTo(i); };
+  li.appendChild(b); tocList.appendChild(li);
+});
+
+function fmt(t){ if(!isFinite(t)) return '0:00'; t=Math.floor(t); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+function title(i){ const s=STORIES[i]; return s.title ? s.label+'　'+s.title : s.label; }
+
+function prepParas(i){
+  paraEls = [...document.querySelectorAll('#st-'+i+' p')];
+  let sum = 0; paraCum = [0];
+  paraEls.forEach(p => { sum += p.textContent.length + 6; paraCum.push(sum); });
+}
+function markToc(){ [...tocList.querySelectorAll('button')].forEach((b,k)=>b.classList.toggle('on',k===cur)); }
+
+function load(i, play){
+  cur = i; lastIdx = -1; prepParas(i); markToc();
+  document.querySelectorAll('.story p.now').forEach(p=>p.classList.remove('now'));
+  $('#nowTitle').textContent = title(i); $('#msg').textContent = '';
+  au.src = STORIES[i].src; au.currentTime = 0;
+  if (play) au.play().catch(()=>{});
+}
+function jumpTo(i){
+  holdUntil = 0;
+  const el = document.getElementById('st-'+i);
+  window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 60, behavior:'smooth'});
+  holdUntil = Date.now() + 1200;
+}
+
+$('#btnOpen').onclick = () => { $('#toc').scrollIntoView({behavior:'smooth'}); };
+$('#bPlay').onclick = () => { if(!au.src) load(cur,false); au.paused ? au.play().catch(()=>{}) : au.pause(); };
+$('#bPrev').onclick = () => { if (au.currentTime > 3) { au.currentTime = 0; } else if (cur>0) { load(cur-1,true); jumpTo(cur); } };
+$('#bNext').onclick = () => { if (cur < STORIES.length-1) { load(cur+1,true); jumpTo(cur); } };
+$('#bCont').onclick = e => { contOn = !contOn; e.currentTarget.classList.toggle('on', contOn); };
+
+au.addEventListener('play', ()=>{ $('#bPlay').textContent='❚❚'; });
+au.addEventListener('pause',()=>{ $('#bPlay').textContent='▶'; });
+au.addEventListener('loadedmetadata',()=>{ $('#tDur').textContent = fmt(au.duration); });
+au.addEventListener('timeupdate',()=>{
+  $('#tCur').textContent = fmt(au.currentTime);
+  if(!sliding && au.duration) $('#seek').value = au.currentTime/au.duration*1000;
+});
+au.addEventListener('ended',()=>{
+  if (contOn && cur < STORIES.length-1) { load(cur+1,true); jumpTo(cur); }
+});
+au.addEventListener('error',()=>{ $('#msg').textContent = '音声ファイルが見つかりません（'+STORIES[cur].src+'）'; });
+
+const seek = $('#seek');
+seek.addEventListener('input',()=>{ sliding=true; if(au.duration) $('#tCur').textContent = fmt(seek.value/1000*au.duration); });
+seek.addEventListener('change',()=>{ if(au.duration) au.currentTime = seek.value/1000*au.duration; sliding=false; });
+
+// 指で動かしたら5秒止める
+['touchstart','wheel','mousedown','keydown'].forEach(ev =>
+  window.addEventListener(ev, e => { if(!e.target.closest || !e.target.closest('.player')) holdUntil = Date.now()+5000; }, {passive:true}));
+
+// 読んでいる段落を明るくし、画面の上から3分の1に保ってゆっくり送る
+let lastIdx = -1;
+function tick(){
+  if (!au.paused && au.duration && paraEls.length) {
+    const pos = au.currentTime / au.duration * paraCum[paraCum.length-1];
+    let idx = 0; while (idx < paraEls.length-1 && paraCum[idx+1] <= pos) idx++;
+    if (idx !== lastIdx) {
+      if (paraEls[lastIdx]) paraEls[lastIdx].classList.remove('now');
+      paraEls[idx].classList.add('now'); lastIdx = idx;
+    }
+    if (Date.now() > holdUntil) {
+      const p = paraEls[idx];
+      const frac = (pos - paraCum[idx]) / (paraCum[idx+1]-paraCum[idx]);
+      const r = p.getBoundingClientRect();
+      const target = r.top + scrollY + r.height*frac - innerHeight/3;
+      const d = target - scrollY;
+      if (Math.abs(d) > 1) window.scrollTo(0, scrollY + d*0.04);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+au.addEventListener('emptied',()=>{ lastIdx=-1; });
+requestAnimationFrame(tick);
+
+// ☾ タイマー（押すたびに 15分→30分→60分→切）
+const steps=[0,15,30,60];
+$('#bTimer').onclick = e => {
+  timerMin = steps[(steps.indexOf(timerMin)+1)%steps.length];
+  clearInterval(timerId);
+  const b = e.currentTarget;
+  if (!timerMin){ b.textContent='☾ タイマー'; b.classList.remove('on'); return; }
+  timerEnd = Date.now()+timerMin*60000; b.classList.add('on');
+  const upd = () => {
+    const left = timerEnd - Date.now();
+    if (left <= 0){ clearInterval(timerId); fadeStop(); timerMin=0; b.textContent='☾ タイマー'; b.classList.remove('on'); return; }
+    b.textContent = '☾ ' + Math.ceil(left/60000) + '分';
+  };
+  upd(); timerId = setInterval(upd, 1000);
+};
+function fadeStop(){
+  const v0 = au.volume; let n = 0;
+  const f = setInterval(()=>{ n++; au.volume = Math.max(0, v0*(1-n/20)); if(n>=20){ clearInterval(f); au.pause(); au.volume=v0; } }, 150);
+}
+
+load(0,false);
+</script>
+</body>
+</html>
