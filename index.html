@@ -227,6 +227,10 @@ function fadeStop(){
 }
 
 load(0,false);
+/* 本棚の目次から（#ep1 など）ひらいた時は、その話から */
+function fromHash(){ const m=location.hash.match(/^#ep(\d+)$/); if(m && +m[1]<STORIES.length){ load(+m[1],false); jumpTo(cur); } }
+window.addEventListener("hashchange",fromHash);
+setTimeout(fromHash,200);
 </script>
 </body>
 </html>
